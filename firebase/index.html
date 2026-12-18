@@ -281,15 +281,18 @@
                 displayName: name
             });
 
-            // НОВОЕ: запись в Firestore
+            console.log("1. Начинаем запись в Firestore");
+
             await setDoc(doc(db, "users", user.uid), {
                 name: name,
                 email: user.email,
                 uid: user.uid,
                 createdAt: serverTimestamp()
             });
-
-            alert("Регистрация успешна! Данные записаны в Firestore.");
+            
+            console.log("2. Запись в Firestore успешна!");
+            
+            alert("ДАННЫЕ УСПЕШНО ЗАПИСАНЫ В FIRESTORE!");
 
         } catch (e) {
             alert("Ошибка регистрации: " + e.message);
