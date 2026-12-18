@@ -281,18 +281,14 @@
                 displayName: name
             });
 
-            console.log("1. Начинаем запись в Firestore");
-
             await setDoc(doc(db, "users", user.uid), {
-                name: name,
-                email: user.email,
-                uid: user.uid,
-                createdAt: serverTimestamp()
+            name: name,
+            email: user.email,
+            uid: user.uid,
+            createdAt: serverTimestamp()
             });
             
-            console.log("2. Запись в Firestore успешна!");
-            
-            alert("ДАННЫЕ УСПЕШНО ЗАПИСАНЫ В FIRESTORE!");
+            alert("Регистрация успешна! Данные записаны в Firestore.");
 
         } catch (e) {
             alert("Ошибка регистрации: " + e.message);
@@ -394,7 +390,7 @@
                             data.name || "";
 
                         document.getElementById('db-status').textContent =
-                            "✓ Данные успешно загружены из Firestore";
+                            "Данные успешно загружены из Firestore";
 
                     } else {
 
